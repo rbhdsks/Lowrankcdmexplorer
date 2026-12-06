@@ -1,0 +1,30 @@
+{
+  "name": "context-lab",
+  "version": "1.0.0",
+  "description": "An interactive lab for the low-rank context-dependent random utility model: context effects, transitivity and cycles, and what can be recovered from choice data.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Nitesh Kumar Shah",
+  "homepage": "https://rbhdsks.github.io/Lowrankcdmexplorer/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rbhdsks/Lowrankcdmexplorer.git"
+  },
+  "scripts": {
+    "test": "node --test tests/core.test.js tests/lab.test.js",
+    "start": "python3 -m http.server 8000"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "discrete-choice",
+    "context-dependent-utility",
+    "cdm",
+    "bradley-terry",
+    "intransitivity",
+    "hodge-decomposition",
+    "low-rank"
+  ]
+}
