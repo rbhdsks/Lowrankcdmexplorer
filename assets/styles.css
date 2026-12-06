@@ -671,6 +671,24 @@ td:focus-visible, [tabindex]:focus-visible {
 .footer p { margin: 0; max-width: var(--measure); }
 .footer .credit { font-size: 0.8rem; }
 
+.boot {
+  color: var(--faint);
+  font-size: 0.9rem;
+  margin: 2rem 0;
+}
+.boot-error code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: var(--inset);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.boot-error .mono.block {
+  color: var(--alert);
+  font-size: 0.82rem;
+  word-break: break-word;
+}
+
 .noscript {
   max-width: var(--measure);
   margin: 2rem auto;

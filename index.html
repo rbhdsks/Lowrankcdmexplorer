@@ -39,7 +39,9 @@
   <nav id="tabs" class="tabs" aria-label="Workbenches"></nav>
 </header>
 
-<main id="main" tabindex="-1"></main>
+<main id="main" tabindex="-1">
+  <p class="boot">Starting the lab…</p>
+</main>
 
 <footer class="footer">
   <div class="footer-inner">
@@ -71,6 +73,40 @@
   The mathematics it implements is written out independently in MATH.md.</p>
 </noscript>
 
+<script>
+  // The lab is one module script. If it fails to load or throws on the way up,
+  // the page would otherwise sit there empty with nothing to go on, so the
+  // failure is put on the screen instead.
+  (function () {
+    var reported = false;
+    function report(detail) {
+      if (reported) return;
+      var main = document.getElementById("main");
+      if (!main || main.querySelector(".view")) return;
+      reported = true;
+      main.innerHTML = "<div class=\"panel boot-error\"><p class=\"panel-title\">The lab did not start</p>"
+        + "<p class=\"prose\">Reloading the page usually fixes it. If it does not, the detail below "
+        + "says what failed. Serving the folder over <code>file://</code> is the usual cause: this page "
+        + "uses ES modules and a Web Worker, and browsers block both unless the files are served over "
+        + "HTTP. <code>python3 -m http.server 8000</code> in the project folder is enough.</p>"
+        + "<p class=\"mono block\"></p></div>";
+      main.querySelector(".mono").textContent = detail;
+    }
+    window.addEventListener("error", function (event) {
+      if (event.target && event.target.tagName === "SCRIPT") {
+        report("Could not load " + (event.target.src || "the application script") + ".");
+      } else if (event.message) {
+        report(event.message);
+      }
+    }, true);
+    window.addEventListener("unhandledrejection", function (event) {
+      report(String((event.reason && event.reason.message) || event.reason));
+    });
+    setTimeout(function () {
+      report("The application script did not run. No error was reported by the browser.");
+    }, 6000);
+  }());
+</script>
 <script type="module" src="src/app.js"></script>
 </body>
 </html>
